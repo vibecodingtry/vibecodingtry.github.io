@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Kalender event ekonomi berdampak ke pasar: FOMC, CPI, PPI, PCE, NFP, GDP AS, BI Rate, inflasi dan GDP Indonesia — semua dalam WIB, lengkap dengan analisis dampak ke market." />
+    <link rel="icon" href="data:," />
+    <title>Kalender Hari Penting — Event Makro AS &amp; Indonesia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f7f3eb;
+        --surface: #ffffff;
+        --surface-cream: #fbf9f3;
+        --text: #132033;
+        --dim: #6d7280;
+        --border: #e6ddd0;
+        --navy: #0f213e;
+        --navy-box: #26385a;
+        --navy-dim: #a8b6cc;
+        --pill-active: #12233d;
+        --pill-active-text: #ffffff;
+        --sunday: #bc4b2a;
+        --us: #1d64c8;
+        --id: #bf3527;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1220;
+          --surface: #141e30;
+          --surface-cream: #111a2a;
+          --text: #e8edf5;
+          --dim: #94a3b8;
+          --border: #24344e;
+          --navy: #0a1628;
+          --navy-box: #1e344e;
+          --navy-dim: #8aa0bd;
+          --pill-active: #e9eef5;
+          --pill-active-text: #101f38;
+          --sunday: #e07a5a;
+          --us: #5aa9e6;
+          --id: #e05252;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      button { font-family: inherit; cursor: pointer; min-height: 2.25rem; }
+      button:disabled { cursor: default; }
+      a { color: inherit; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .wrap { margin: 0 auto; width: 100%; max-width: 48rem; padding-left: 1rem; padding-right: 1rem; }
+      @media (min-width: 640px) { .wrap { padding-left: 1.25rem; padding-right: 1.25rem; } }
+
+      /* ---------- Hero ---------- */
+      header.hero { background: var(--navy); color: #fff; }
+      .hero-inner { padding-top: 1rem; padding-bottom: 1.5rem; }
+      .hero-stamp { font-size: 11px; letter-spacing: 0.02em; color: var(--navy-dim); margin: 0; }
+      .hero-kicker { margin: 1.25rem 0 0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--navy-dim); }
+      @media (min-width: 640px) { .hero-kicker { font-size: 12px; } }
+      .hero-title { margin: 0.625rem 0 0; font-size: 26px; font-weight: 700; line-height: 1.15; color: #fff; }
+      @media (min-width: 640px) { .hero-title { font-size: 32px; } }
+      .hero-period { margin: 0.25rem 0 0; font-size: 13px; color: var(--navy-dim); }
+      .hero-when { margin: 0.375rem 0 0; font-size: 14px; line-height: 1.6; color: #dbe4f0; }
+      @media (min-width: 640px) { .hero-when { font-size: 15px; } }
+      .cd-grid { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.625rem; }
+      @media (min-width: 640px) { .cd-grid { gap: 0.75rem; } }
+      .cd-box { background: var(--navy-box); border-radius: 12px; padding: 0.875rem 0.25rem; text-align: center; }
+      @media (min-width: 640px) { .cd-box { padding-top: 1rem; padding-bottom: 1rem; } }
+      .cd-num { font-size: 28px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; color: #fff; }
+      @media (min-width: 640px) { .cd-num { font-size: 34px; } }
+      .cd-lab { margin-top: 0.375rem; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--navy-dim); }
+      @media (min-width: 640px) { .cd-lab { font-size: 11px; } }
+      .hero-desc { margin: 1rem 0 0; font-size: 14px; line-height: 1.6; color: #d6deeb; }
+      @media (min-width: 640px) { .hero-desc { font-size: 15px; } }
+
+      /* ---------- Pills & filters ---------- */
+      .pill-row { margin-top: 0.625rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .pill-row.first { margin-top: 1.25rem; }
+      .pill {
+        flex-shrink: 0; padding: 0.5rem 1rem; font-size: 14px; font-weight: 500; line-height: 1;
+        border-radius: 999px; border: 1px solid var(--border);
+        background: var(--surface); color: var(--text);
+        box-shadow: 0 1px 2px rgba(19,32,51,0.04);
+      }
+      .pill[aria-pressed="true"] { background: var(--pill-active); color: var(--pill-active-text); box-shadow: none; }
+      .pill:active { opacity: 0.85; }
+      .filter-note {
+        margin-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+        padding: 0.625rem 0.875rem; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      }
+      .filter-note p { margin: 0; flex: 1 1 220px; font-size: 13px; line-height: 1.55; color: var(--dim); }
+      .note-btn {
+        flex-shrink: 0; padding: 0.375rem 0.75rem; font-size: 13px; font-weight: 600; min-height: 2rem;
+        border-radius: 999px; border: 1px solid var(--border); background: var(--surface-cream); color: var(--text);
+      }
+
+      /* ---------- Sections & rows ---------- */
+      h2.section { margin: 1.75rem 0 0.25rem; font-size: 17px; font-weight: 700; color: var(--text); }
+      h2.big { margin: 1.75rem 0 0; font-size: 22px; font-weight: 700; line-height: 1.25; }
+      .section-sub { margin: 0.25rem 0 0; font-size: 14px; color: var(--dim); }
+      ul.events { list-style: none; margin: 0; padding: 0; }
+      li.evrow { padding: 0.75rem 0; border-bottom: 1px solid var(--border); }
+      .evrow-flex { display: flex; gap: 0.75rem; }
+      .ev-date { width: 2.75rem; flex-shrink: 0; text-align: center; }
+      .ev-date .d { font-size: 24px; font-weight: 600; line-height: 1; }
+      .ev-date .m { margin-top: 0.25rem; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--dim); }
+      .ev-main { min-width: 0; flex: 1; }
+      .ev-title-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; }
+      .ev-title { font-weight: 500; }
+      .badge {
+        display: inline-block; padding: 0.125rem 0.375rem; font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+        border: 1px solid currentColor; border-radius: 4px;
+      }
+      .badge-us { color: var(--us); } .badge-id { color: var(--id); }
+      .badge-high { color: var(--pill-active); border-color: var(--border); }
+      .ev-sub { margin-top: 0.125rem; font-size: 14px; color: var(--dim); }
+      .ev-time { margin-top: 0.125rem; font-size: 12px; color: var(--dim); }
+      .ev-time a { text-decoration: underline dotted; text-underline-offset: 2px; }
+      .ev-side { flex-shrink: 0; text-align: right; }
+      .ev-actual { font-size: 16px; font-weight: 600; }
+      .ev-rel { font-size: 14px; font-weight: 600; color: var(--pill-active); }
+      .ev-mini { margin-top: 0.125rem; font-size: 11px; color: var(--dim); }
+      .empty-note { padding: 1rem 0; font-size: 14px; color: var(--dim); margin: 0; }
+      .more-btn {
+        margin-top: 0.75rem; padding: 0.5rem 0.75rem; font-size: 14px; font-weight: 500;
+        border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      }
+
+      /* ---------- Analysis ---------- */
+      .analysis {
+        margin-top: 0.75rem; padding: 0.875rem;
+        background: var(--surface-cream); border: 1px solid var(--border); border-radius: 12px;
+      }
+      .analysis h4 { margin: 0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--dim); }
+      .analysis .focus { margin: 0.375rem 0 0; font-size: 13px; line-height: 1.6; color: var(--text); }
+      .analysis .verdict { margin: 0.5rem 0 0; font-size: 13px; font-weight: 500; line-height: 1.6; color: var(--text); }
+      .analysis ul { list-style: none; margin: 0.625rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.625rem; }
+      .analysis li { display: flex; gap: 0.625rem; }
+      .analysis .dot { margin-top: 7px; width: 8px; height: 8px; flex-shrink: 0; border-radius: 999px; }
+      .analysis li p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--dim); }
+      .analysis li p strong { color: var(--text); font-weight: 600; }
+      .analysis .disclaimer { margin: 0.625rem 0 0; font-size: 11px; line-height: 1.55; color: var(--dim); }
+      .day-analysis-indent { margin-left: 0; }
+      @media (min-width: 640px) { .day-analysis-indent { margin-left: 3.5rem; } }
+
+      /* ---------- Monthly calendar ---------- */
+      .cal-card {
+        margin-top: 1rem; padding: 1rem;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+        box-shadow: 0 1px 3px rgba(19,32,51,0.05);
+      }
+      @media (min-width: 640px) { .cal-card { padding: 1.25rem; } }
+      .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+      .cal-month { margin: 0; font-size: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+      @media (min-width: 640px) { .cal-month { font-size: 18px; } }
+      .cal-nav { display: flex; align-items: center; gap: 0.5rem; }
+      .cal-arrow {
+        display: flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; font-size: 18px;
+        border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      }
+      .cal-arrow:disabled { opacity: 0.3; }
+      .cal-today {
+        padding: 0.5rem 1rem; font-size: 13px; font-weight: 600; line-height: 1;
+        border-radius: 999px; border: none; background: var(--pill-active); color: var(--pill-active-text);
+      }
+      .cal-dow { margin-top: 1rem; display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
+      .cal-dow div { padding: 0.25rem 0; font-size: 11px; font-weight: 600; }
+      @media (min-width: 640px) { .cal-dow div { font-size: 13px; } }
+      .cal-dow .sun { color: var(--sunday); }
+      .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+      .cal-day {
+        display: flex; min-height: 52px; flex-direction: column; align-items: center; justify-content: flex-start;
+        padding: 0.375rem 0; background: transparent; border: none; border-radius: 10px; color: var(--text);
+      }
+      .cal-day .num {
+        display: flex; width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center;
+        font-size: 15px; line-height: 1; font-weight: 500; border-radius: 999px; border: 1px solid transparent;
+      }
+      .cal-day .num.sun { color: var(--sunday); }
+      .cal-day.sel .num { background: var(--pill-active); color: var(--pill-active-text); font-weight: 700; }
+      .cal-day.today .num { font-weight: 700; }
+      .cal-day.today:not(.sel) .num { background: rgba(19,38,63,0.08); border-color: var(--border); }
+      @media (prefers-color-scheme: dark) { .cal-day.today:not(.sel) .num { background: rgba(255,255,255,0.08); } }
+      .cal-dots { margin-top: 2px; display: flex; height: 6px; gap: 3px; }
+      .cal-dots span { width: 6px; height: 6px; border-radius: 999px; }
+      .cal-selected-note { margin: 0.25rem 0 0; text-align: center; font-size: 12px; color: var(--dim); }
+      .day-detail { scroll-margin-top: 12px; }
+      .link-btn { font-weight: 600; text-decoration: underline; text-underline-offset: 2px; color: var(--text); background: none; border: none; padding: 0; min-height: 0; font-size: inherit; }
+
+      footer { margin-top: 2.5rem; font-size: 12px; line-height: 1.6; color: var(--dim); }
+      footer a { text-decoration: underline; text-underline-offset: 2px; }
+      main { padding-bottom: 2.5rem; }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap hero-inner">
+        <p class="hero-stamp mono" id="dataStamp">Memuat jadwal…</p>
+        <section id="heroSection" hidden>
+          <p class="hero-kicker">Event berdampak tinggi berikutnya</p>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="hero-period" id="heroPeriod" hidden></p>
+          <p class="hero-when" id="heroWhen"></p>
+          <div class="cd-grid" role="timer" aria-label="Hitung mundur ke rilis berikutnya">
+            <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lab">Hari</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lab">Jam</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lab">Menit</div></div>
+            <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lab">Detik</div></div>
+          </div>
+          <p class="hero-desc" id="heroDesc"></p>
+        </section>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="pill-row first" id="typePills" role="group" aria-label="Filter jenis event"></div>
+      <div class="pill-row" id="impactPills" role="group" aria-label="Filter dampak"></div>
+      <div class="pill-row" id="countryPills" role="group" aria-label="Filter negara"></div>
+      <div id="filterNote"></div>
+
+      <h2 class="big">Kalender Bulanan</h2>
+      <p class="section-sub">Ketuk tanggal untuk melihat event di hari itu — analisis dampak ke market untuk event berdampak tinggi tampil di sana.</p>
+
+      <section class="cal-card" aria-label="Kalender bulanan">
+        <div class="cal-head">
+          <h3 class="cal-month" id="calMonth"></h3>
+          <div class="cal-nav">
+            <button type="button" class="cal-arrow" id="calPrev" aria-label="Bulan sebelumnya">‹</button>
+            <button type="button" class="cal-today" id="calToday">Hari ini</button>
+            <button type="button" class="cal-arrow" id="calNext" aria-label="Bulan berikutnya">›</button>
+          </div>
+        </div>
+        <div class="cal-dow" id="calDow"></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <p class="cal-selected-note" id="calSelectedNote" hidden></p>
+      </section>
+
+      <div id="content"></div>
+
+      <footer>
+        Sumber jadwal &amp; hasil:
+        <a target="_blank" rel="noreferrer" href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm">Federal Reserve</a> ·
+        <a target="_blank" rel="noreferrer" href="https://www.bea.gov/news/schedule">BEA</a> ·
+        <a target="_blank" rel="noreferrer" href="https://www.bls.gov/schedule/news_release/">BLS</a> ·
+        <a target="_blank" rel="noreferrer" href="https://www.bi.go.id">Bank Indonesia</a> ·
+        <a target="_blank" rel="noreferrer" href="https://www.bps.go.id">BPS</a>.
+        Semua jam ditampilkan dalam WIB. Analisis dampak adalah pola reaksi yang lazim untuk tiap jenis rilis, bukan saran investasi.
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+      var EVENTS = [{"key":"FOMC-2026-01-28","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"27–28 Januari 2026","releaseAt":1769626800000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"FOMC-2026-03-18","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"17–18 Maret 2026","releaseAt":1773856800000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai Summary of Economic Projections (SEP) dan konferensi pers","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"FOMC-2026-04-29","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"28–29 April 2026","releaseAt":1777485600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"FOMC-2026-06-17","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"16–17 Juni 2026","releaseAt":1781719200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai Summary of Economic Projections (SEP) dan konferensi pers","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2026-06-25","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal I 2026","releaseAt":1782390600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2026-06-25","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Mei 2026","releaseAt":1782390600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"FOMC-2026-07-29","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"28–29 Juli 2026","releaseAt":1785348000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2026-07-30","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal II 2026","releaseAt":1785414600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2026-07-30","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Juni 2026","releaseAt":1785414600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"GDP_US-2026-08-26","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal II 2026","releaseAt":1787747400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2026-08-26","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Juli 2026","releaseAt":1787747400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"FOMC-2026-09-16","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"15–16 September 2026","releaseAt":1789581600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai Summary of Economic Projections (SEP) dan konferensi pers","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2026-09-30","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal II 2026","releaseAt":1790771400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2026-09-30","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Agustus 2026","releaseAt":1790771400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"CPI-2026-10-14","type":"CPI","country":"US","title":"CPI AS (YoY)","periodLabel":"September 2026","releaseAt":1791981000000,"sourceTz":"America/New_York","impact":"high","actual":"3,7%","forecast":null,"previous":"3,4%","note":"YoY terakhir yang diterbitkan BLS","sourceName":"BLS","sourceUrl":"https://www.bls.gov/news.release/archives/cpi_10142026.htm"},{"key":"FOMC-2026-10-28","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"27–28 Oktober 2026","releaseAt":1793210400000,"sourceTz":"America/New_York","impact":"high","actual":"3,75–4,00%","forecast":null,"previous":null,"note":"Dipertahankan; 2 anggota memilih kenaikan 25 bps","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"},{"key":"GDP_US-2026-10-29","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal III 2026","releaseAt":1793277000000,"sourceTz":"America/New_York","impact":"high","actual":"3,4%","forecast":null,"previous":"2,2%","note":"Estimasi awal (advance)","sourceName":"BEA","sourceUrl":"https://bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026"},{"key":"PCE-2026-10-29","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"September 2026","releaseAt":1793277000000,"sourceTz":"America/New_York","impact":"high","actual":"3,6% · inti 3,1%","forecast":null,"previous":"3,4% · inti 3,0%","note":null,"sourceName":"BEA","sourceUrl":"https://bea.gov/news/2026/personal-income-and-outlays-september-2026"},{"key":"INFLASI-2026-11-02","type":"INFLASI","country":"ID","title":"Inflasi Indonesia BPS (YoY)","periodLabel":"Oktober 2026","releaseAt":1793592000000,"sourceTz":"Asia/Jakarta","impact":"high","actual":"3,23%","forecast":null,"previous":"3,28%","note":null,"sourceName":"BPS","sourceUrl":"https://www.bps.go.id/id/pressrelease/2026/11/02/170347/inflasi-year-on-year--y-on-y--pada-oktober-2026-sebesar-3-23-persen-.html"},{"key":"GDP_ID-2026-11-05","type":"GDP_ID","country":"ID","title":"GDP Indonesia (YoY)","periodLabel":"Kuartal III 2026","releaseAt":1793851200000,"sourceTz":"Asia/Jakarta","impact":"high","actual":"5,47%","forecast":null,"previous":"5,29%","note":null,"sourceName":"BPS","sourceUrl":"https://www.bps.go.id/id/pressrelease/2026/11/05/169700/ekonomi-indonesia-triwulan-iii-2026-tumbuh-5-47-persen--y-on-y-.html"},{"key":"NFP-2026-11-06","type":"NFP","country":"US","title":"Nonfarm Payrolls AS","periodLabel":"Oktober 2026","releaseAt":1793971800000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/empsit.htm"},{"key":"CPI-2026-11-10","type":"CPI","country":"US","title":"CPI AS (YoY)","periodLabel":"Oktober 2026","releaseAt":1794317400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"YoY Okt 2026 tidak diterbitkan BLS: data survei Okt 2025 hilang saat lapse in appropriations","sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/cpi.htm"},{"key":"PPI-2026-11-13","type":"PPI","country":"US","title":"PPI AS (YoY)","periodLabel":"Oktober 2026","releaseAt":1794576600000,"sourceTz":"America/New_York","impact":"medium","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/ppi.htm"},{"key":"BI_RATE-2026-11-18","type":"BI_RATE","country":"ID","title":"BI Rate (RDG Bank Indonesia)","periodLabel":"17–18 November 2026","releaseAt":1794985200000,"sourceTz":"Asia/Jakarta","impact":"high","actual":"6,00%","forecast":null,"previous":"5,75%","note":"Naik 25 bps; Deposit Facility 5,25%, Lending Facility 6,75%","sourceName":"Bank Indonesia","sourceUrl":"https://www.bi.go.id/en/publikasi/ruang-media/news-release/Pages/sp_2825426.aspx"},{"key":"GDP_US-2026-11-25","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal III 2026","releaseAt":1795613400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":"2.3%","previous":"2.3%","note":"Estimasi kedua (second estimate) menurut BEA","sourceName":"BEA","sourceUrl":"https://bea.gov/news/2026/gdp-advance-estimate-3rd-quarter-2026"},{"key":"PCE-2026-11-25","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Oktober 2026","releaseAt":1795613400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":"0.3%","previous":"0.3%","note":"Rilis berikutnya menurut BEA","sourceName":"BEA","sourceUrl":"https://bea.gov/news/2026/personal-income-and-outlays-september-2026"},{"key":"INFLASI-2026-12-01","type":"INFLASI","country":"ID","title":"Inflasi Indonesia BPS (YoY)","periodLabel":"November 2026","releaseAt":1796097600000,"sourceTz":"Asia/Jakarta","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Tercantum di kalender Rencana Terbit BPS; jam rilis tidak tercantum di kalender, dipakai 11:00 WIB","sourceName":"BPS","sourceUrl":"https://www.bps.go.id/id/arc"},{"key":"NFP-2026-12-04","type":"NFP","country":"US","title":"Nonfarm Payrolls AS","periodLabel":"November 2026","releaseAt":1796391000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/empsit.htm"},{"key":"FOMC-2026-12-09","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"8–9 Desember 2026","releaseAt":1796842800000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai Summary of Economic Projections (SEP) dan konferensi pers","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"CPI-2026-12-10","type":"CPI","country":"US","title":"CPI AS (YoY)","periodLabel":"November 2026","releaseAt":1796909400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/cpi.htm"},{"key":"PPI-2026-12-15","type":"PPI","country":"US","title":"PPI AS (YoY)","periodLabel":"November 2026","releaseAt":1797341400000,"sourceTz":"America/New_York","impact":"medium","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/ppi.htm"},{"key":"BI_RATE-2026-12-16","type":"BI_RATE","country":"ID","title":"BI Rate (RDG Bank Indonesia)","periodLabel":"15–16 Desember 2026","releaseAt":1797404400000,"sourceTz":"Asia/Jakarta","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"Bank Indonesia","sourceUrl":"https://www.bi.go.id/id/publikasi/Kalender/Default.aspx"},{"key":"GDP_US-2026-12-23","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal III 2026","releaseAt":1798032600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2026-12-23","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"November 2026","releaseAt":1798032600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"NFP-2027-01-08","type":"NFP","country":"US","title":"Nonfarm Payrolls AS","periodLabel":"Desember 2026","releaseAt":1799415000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/empsit.htm"},{"key":"CPI-2027-01-13","type":"CPI","country":"US","title":"CPI AS (YoY)","periodLabel":"Desember 2026","releaseAt":1799847000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/cpi.htm"},{"key":"PPI-2027-01-14","type":"PPI","country":"US","title":"PPI AS (YoY)","periodLabel":"Desember 2026","releaseAt":1799933400000,"sourceTz":"America/New_York","impact":"medium","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/ppi.htm"},{"key":"FOMC-2027-01-27","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"26–27 Januari 2027","releaseAt":1801076400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2027-01-28","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal IV 2026","releaseAt":1801143000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-01-28","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Desember 2026","releaseAt":1801143000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"NFP-2027-02-05","type":"NFP","country":"US","title":"Nonfarm Payrolls AS","periodLabel":"Januari 2027","releaseAt":1801834200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/empsit.htm"},{"key":"CPI-2027-02-11","type":"CPI","country":"US","title":"CPI AS (YoY)","periodLabel":"Januari 2027","releaseAt":1802352600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/cpi.htm"},{"key":"PPI-2027-02-12","type":"PPI","country":"US","title":"PPI AS (YoY)","periodLabel":"Januari 2027","releaseAt":1802439000000,"sourceTz":"America/New_York","impact":"medium","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/ppi.htm"},{"key":"GDP_US-2027-02-25","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal IV 2026","releaseAt":1803562200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-02-25","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Januari 2027","releaseAt":1803562200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"NFP-2027-03-05","type":"NFP","country":"US","title":"Nonfarm Payrolls AS","periodLabel":"Februari 2027","releaseAt":1804253400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/empsit.htm"},{"key":"CPI-2027-03-10","type":"CPI","country":"US","title":"CPI AS (YoY)","periodLabel":"Februari 2027","releaseAt":1804685400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/cpi.htm"},{"key":"PPI-2027-03-12","type":"PPI","country":"US","title":"PPI AS (YoY)","periodLabel":"Februari 2027","releaseAt":1804858200000,"sourceTz":"America/New_York","impact":"medium","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BLS","sourceUrl":"https://www.bls.gov/schedule/news_release/ppi.htm"},{"key":"FOMC-2027-03-17","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"16–17 Maret 2027","releaseAt":1805306400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2027-03-31","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal IV 2026","releaseAt":1806496200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-03-31","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Februari 2027","releaseAt":1806496200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"FOMC-2027-04-28","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"27–28 April 2027","releaseAt":1808935200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2027-04-29","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal I 2027","releaseAt":1809001800000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-04-29","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Maret 2027","releaseAt":1809001800000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"GDP_US-2027-05-27","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal I 2027","releaseAt":1811421000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-05-27","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"April 2027","releaseAt":1811421000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"FOMC-2027-06-09","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"8–9 Juni 2027","releaseAt":1812564000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2027-06-25","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal I 2027","releaseAt":1813926600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-06-25","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Mei 2027","releaseAt":1813926600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"FOMC-2027-07-28","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"27–28 Juli 2027","releaseAt":1816797600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2027-07-29","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal II 2027","releaseAt":1816864200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-07-29","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Juni 2027","releaseAt":1816864200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"GDP_US-2027-08-25","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal II 2027","releaseAt":1819197000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-08-25","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Juli 2027","releaseAt":1819197000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"FOMC-2027-09-15","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"14–15 September 2027","releaseAt":1821031200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2027-09-30","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal II 2027","releaseAt":1822307400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-09-30","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Agustus 2027","releaseAt":1822307400000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"FOMC-2027-10-27","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"26–27 Oktober 2027","releaseAt":1824660000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2027-10-28","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal III 2027","releaseAt":1824726600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-10-28","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"September 2027","releaseAt":1824726600000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"FOMC-2027-11-17","type":"FOMC","country":"US","title":"Keputusan Suku Bunga The Fed (FOMC)","periodLabel":"16–17 November 2027","releaseAt":1826478000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":"Disertai konferensi pers Ketua The Fed","sourceName":"Federal Reserve","sourceUrl":"https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"},{"key":"GDP_US-2027-11-24","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal III 2027","releaseAt":1827063000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-11-24","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"Oktober 2027","releaseAt":1827063000000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"GDP_US-2027-12-22","type":"GDP_US","country":"US","title":"GDP AS (QoQ tahunan)","periodLabel":"Kuartal III 2027","releaseAt":1829482200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"},{"key":"PCE-2027-12-22","type":"PCE","country":"US","title":"Inflasi PCE AS (YoY)","periodLabel":"November 2027","releaseAt":1829482200000,"sourceTz":"America/New_York","impact":"high","actual":null,"forecast":null,"previous":null,"note":null,"sourceName":"BEA","sourceUrl":"https://www.bea.gov/news/schedule"}];
+      var LAST_REFRESH = "2026-11-22T23:34:37.855Z";
+      var WIB = "Asia/Jakarta";
+      var DAY = 86400000;
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function wibParts(d) {
+        var parts = new Intl.DateTimeFormat("en-US", { timeZone: WIB, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
+        var o = { y: 1970, m: 1, day: 1 };
+        for (var i = 0; i < parts.length; i++) {
+          if (parts[i].type === "year") o.y = Number(parts[i].value);
+          if (parts[i].type === "month") o.m = Number(parts[i].value);
+          if (parts[i].type === "day") o.day = Number(parts[i].value);
+        }
+        return o;
+      }
+      function dayKey(d) { var p = wibParts(d); return p.y + "-" + pad(p.m) + "-" + pad(p.day); }
+      function fmtTimeWib(d) {
+        return new Intl.DateTimeFormat("id-ID", { timeZone: WIB, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d).replace(":", ".");
+      }
+      function fmtTimeSource(d, tz) {
+        return new Intl.DateTimeFormat("id-ID", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(d).replace(":", ".");
+      }
+      function fmtDayLong(d) {
+        return new Intl.DateTimeFormat("id-ID", { timeZone: WIB, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(d);
+      }
+      function fmtDayShort(d) {
+        return new Intl.DateTimeFormat("id-ID", { timeZone: WIB, day: "numeric", month: "short" }).format(d);
+      }
+      function fmtStamp(iso) {
+        return new Intl.DateTimeFormat("id-ID", { timeZone: WIB, day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso)).replace(":", ".");
+      }
+      function relText(ms) {
+        if (ms <= 0) return "sedang berlangsung";
+        var mins = Math.floor(ms / 60000);
+        if (mins < 60) return mins + " mnt lagi";
+        var hours = Math.floor(mins / 60);
+        if (hours < 48) return hours + " jam " + (mins % 60) + " mnt lagi";
+        return Math.floor(hours / 24) + " hari lagi";
+      }
+      function countdownParts(ms) {
+        if (ms <= 0) return { d: 0, h: 0, m: 0, s: 0 };
+        var t = Math.floor(ms / 1000);
+        return { d: Math.floor(t / 86400), h: Math.floor((t % 86400) / 3600), m: Math.floor((t % 3600) / 60), s: t % 60 };
+      }
+      function countryName(c) { return c === "US" ? "Amerika Serikat" : "Indonesia"; }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+
+      function descriptionFor(ev) {
+        var period = ev.periodLabel ? ev.periodLabel.toLowerCase() : "";
+        switch (ev.type) {
+          case "GDP_US": return "Pertumbuhan ekonomi AS " + (period ? period + " " : "") + "(revisi). Angka jauh dari ekspektasi menggerakkan dolar, saham, dan BTC.";
+          case "FOMC": return "Keputusan suku bunga The Fed. Nada kebijakan dan proyeksi ekonomi menggerakkan dolar, yield, saham, dan BTC.";
+          case "CPI": return "Inflasi konsumen AS. Angka di atas ekspektasi memperkuat dolar dan menekan aset risiko; di bawah ekspektasi sebaliknya.";
+          case "PPI": return "Inflasi produsen AS — petunjuk awal tekanan harga. Kejutan di data ini mengubah ekspektasi suku bunga The Fed.";
+          case "PCE": return "Ukuran inflasi favorit The Fed. Hasil yang jauh dari ekspektasi menggerakkan dolar, saham, dan BTC.";
+          case "NFP": return "Perubahan lapangan kerja non-pertanian AS. Kejutan besar menggerakkan dolar, yield obligasi, saham, dan pasar kripto.";
+          case "BI_RATE": return "Keputusan suku bunga Bank Indonesia. Berpengaruh ke rupiah, obligasi, dan aliran dana asing ke pasar domestik.";
+          case "INFLASI": return "Inflasi Indonesia dari BPS. Mempengaruhi ekspektasi kebijakan Bank Indonesia, rupiah, dan daya beli.";
+          case "GDP_ID": return "Pertumbuhan ekonomi Indonesia. Berpengaruh ke rupiah dan sentimen pasar domestik.";
+          default: return ev.note || "Rilis berdampak ke pasar. Angka jauh dari ekspektasi bisa menggerakkan dolar, saham, dan BTC.";
+        }
+      }
+
+      function analysisFor(ev) {
+        if (ev.impact !== "high") return null;
+        var bits = [];
+        if (ev.forecast) bits.push("perkiraan pasar " + ev.forecast);
+        if (ev.previous) bits.push("rilis sebelumnya " + ev.previous);
+        var cmp = bits.length ? " Angka yang dibandingkan: " + bits.join(" · ") + "." : "";
+        switch (ev.type) {
+          case "CPI": return {
+            focus: "Pasar menilai inflasi inti (di luar pangan & energi) dan inflasi jasa — dua komponen yang paling menentukan arah suku bunga The Fed." + cmp,
+            scenarios: [
+              { label: "Di atas perkiraan", tone: "hot", text: "Inflasi lebih lengket dari dugaan: ekspektasi pemangkasan suku bunga mundur, dolar dan yield obligasi AS naik, saham dan BTC tertekan, emas melemah. Kejutan besar bisa memicu risk-off lintas aset." },
+              { label: "Sesuai perkiraan", tone: "flat", text: "Reaksi biasanya singkat — lonjakan volatilitas di menit awal lalu mereda. Pasar kembali fokus ke data berikutnya dan komentar pejabat The Fed." },
+              { label: "Di bawah perkiraan", tone: "cold", text: "Peluang pemangkasan suku bunga naik: dolar dan yield turun, saham dan BTC menguat, emas naik. Sering menjadi pemicu relief rally di aset risiko." }
+            ] };
+          case "PCE": return {
+            focus: "PCE adalah ukuran inflasi favorit The Fed, jadi bobotnya ke ekspektasi suku bunga sangat besar — terutama PCE inti." + cmp,
+            scenarios: [
+              { label: "Di atas perkiraan", tone: "hot", text: "Jalur pelonggaran The Fed menyempit: dolar dan yield AS naik, saham dan BTC cenderung turun, emas tertekan." },
+              { label: "Sesuai perkiraan", tone: "flat", text: "Pasar menahan posisi; arah berikutnya ditentukan data ketenagakerjaan dan CPI berikutnya. Volatilitas cepat normal." },
+              { label: "Di bawah perkiraan", tone: "cold", text: "Sinyal disinflasi menguat: dolar melemah, yield turun, saham, BTC, dan emas menguat bersama." }
+            ] };
+          case "PPI": return {
+            focus: "PPI adalah petunjuk awal tekanan harga — sebagian komponennya mengalir ke PCE, jadi pasar membacanya sebagai pratinjau inflasi bulan berikutnya." + cmp,
+            scenarios: [
+              { label: "Di atas perkiraan", tone: "hot", text: "Tekanan harga di hulu naik: dolar dan yield AS menguat tipis, saham dan BTC tertekan moderat. Dampaknya biasanya lebih kecil dari CPI, kecuali kejutannya besar." },
+              { label: "Sesuai perkiraan", tone: "flat", text: "Hampir tidak mengubah ekspektasi suku bunga; reaksi pasar kecil dan cepat hilang." },
+              { label: "Di bawah perkiraan", tone: "cold", text: "Tekanan inflasi mereda: dolar dan yield melunak, saham dan BTC terbantu, emas cenderung naik." }
+            ] };
+          case "NFP": return {
+            focus: "Pasar membaca tiga hal sekaligus: jumlah pekerjaan baru, tingkat pengangguran, dan pertumbuhan upah — upah yang panas berarti tekanan inflasi." + cmp,
+            scenarios: [
+              { label: "Jauh di atas perkiraan", tone: "hot", text: "Ekonomi terlalu kuat untuk pemangkasan cepat: dolar dan yield naik. Saham bisa dua arah (ekonomi kuat vs suku bunga tinggi lebih lama); BTC cenderung tertekan di awal." },
+              { label: "Sesuai perkiraan", tone: "flat", text: "Skenario soft landing tetap utuh; reaksi pasar terbatas dan fokus bergeser ke rilis inflasi berikutnya." },
+              { label: "Jauh di bawah perkiraan", tone: "cold", text: "Dua cabang: pelemahan moderat menaikkan peluang pemangkasan (risk-on, dolar turun, BTC naik); angka sangat lemah justru memicu takut resesi — saham dan BTC jatuh, emas dan obligasi naik." }
+            ] };
+          case "GDP_US": return {
+            focus: "Pasar membandingkan pertumbuhan dengan perkiraan dan membaca komponennya — konsumsi rumah tangga dan inflasi PCE kuartalan di dalam laporan yang sama." + cmp,
+            scenarios: [
+              { label: "Di atas perkiraan", tone: "hot", text: "Pertumbuhan kokoh: dolar dan yield naik, saham terbantu sentimen laba tapi tertahan valuasi; BTC campuran. Jika disertai inflasi kuartalan yang panas, efek suku bunga mendominasi dan aset risiko tertekan." },
+              { label: "Sesuai perkiraan", tone: "flat", text: "Narasi soft landing tidak berubah; reaksi pasar kecil." },
+              { label: "Di bawah perkiraan", tone: "cold", text: "Ekspektasi pemangkasan suku bunga maju: dolar dan yield turun. Pelemahan ringan risk-on; kontraksi tajam memicu takut resesi — saham dan BTC turun, emas naik." }
+            ] };
+          case "FOMC": return {
+            focus: "Yang menggerakkan pasar bukan hanya keputusan suku bunganya, melainkan nada pernyataan, proyeksi (dot plot pada pertemuan SEP), dan konferensi pers Ketua The Fed. Keputusan sendiri biasanya sudah diperkirakan pasar.",
+            scenarios: [
+              { label: "Nada hawkish", tone: "hot", text: "Suku bunga ditahan lebih lama atau proyeksi pemangkasan berkurang: dolar dan yield naik, saham dan BTC turun, emas melemah. Komentar soal inflasi yang 'belum selesai' paling sensitif." },
+              { label: "Sesuai perkiraan", tone: "flat", text: "Keputusan sesuai dugaan dan nada netral: volatilitas awal mereda cepat, pasar menunggu data berikutnya." },
+              { label: "Nada dovish", tone: "cold", text: "Pemangkasan suku bunga atau sinyal pelonggaran yang jelas: dolar turun, yield turun, saham dan BTC naik, emas menguat." }
+            ] };
+          case "BI_RATE": return {
+            focus: "Pasar membandingkan keputusan BI dengan perkiraan konsensus dan membaca nada BI soal rupiah dan pertumbuhan." + cmp + " Dampak utamanya ke aset domestik: rupiah, IHSG, dan obligasi pemerintah (SUN).",
+            scenarios: [
+              { label: "Naik / ditahan hawkish", tone: "hot", text: "Rupiah cenderung menguat atau stabil karena imbal hasil terjaga, tapi IHSG tertekan (biaya dana naik) dan harga obligasi turun. Kejutan kenaikan bisa memicu asing keluar dari saham jangka pendek." },
+              { label: "Sesuai perkiraan", tone: "flat", text: "Rupiah dan IHSG bergerak terbatas; pasar fokus pada pernyataan BI tentang stabilitas rupiah dan arah kebijakan berikutnya." },
+              { label: "Turun / nada dovish", tone: "cold", text: "Rupiah cenderung melemah, sebaliknya IHSG dan harga obligasi menguat — sektor perbankan, properti, dan konsumer paling diuntungkan. Jika pemangkasan dianggap terlalu agresif, tekanan ke rupiah bisa mendominasi." }
+            ] };
+          case "INFLASI": return {
+            focus: "Pasar membandingkan inflasi dengan sasaran BI (1,5–3,5%) dan perkiraan konsensus — posisinya menentukan ruang BI memangkas suku bunga." + cmp,
+            scenarios: [
+              { label: "Di atas perkiraan", tone: "hot", text: "Ruang pemangkasan BI menyempit: rupiah tertekan, yield obligasi pemerintah naik (harga turun), IHSG cenderung melemah." },
+              { label: "Sesuai perkiraan", tone: "flat", text: "Di dalam sasaran dan sesuai dugaan: reaksi rupiah, IHSG, dan obligasi minimal." },
+              { label: "Di bawah perkiraan", tone: "cold", text: "Ruang pelonggaran terbuka: obligasi dan IHSG menguat, rupiah relatif stabil. Inflasi yang terlalu rendah juga dibaca sebagai tanda permintaan domestik lemah." }
+            ] };
+          case "GDP_ID": return {
+            focus: "Pasar membaca pertumbuhan terhadap perkiraan konsensus dan kualitasnya — konsumsi rumah tangga adalah komponen terbesar ekonomi Indonesia." + cmp,
+            scenarios: [
+              { label: "Di atas perkiraan", tone: "hot", text: "Rupiah dan IHSG menguat, aliran dana asing ke saham dan obligasi cenderung masuk; sektor perbankan dan konsumer paling terbantu." },
+              { label: "Sesuai perkiraan", tone: "flat", text: "Reaksi pasar terbatas; fokus kembali ke BI Rate dan data eksternal (neraca dagang, cadangan devisa)." },
+              { label: "Di bawah perkiraan", tone: "cold", text: "Rupiah tertekan dan IHSG melemah; ekspektasi stimulus fiskal dan pemangkasan BI Rate naik, yang menopang harga obligasi." }
+            ] };
+          default: return null;
+        }
+      }
+
+      function parseNum(s) {
+        if (!s) return null;
+        var m = String(s).replace(/\s/g, "").match(/-?\d+(?:[.,]\d+)?/);
+        if (!m) return null;
+        var v = Number(m[0].replace(",", "."));
+        return isFinite(v) ? v : null;
+      }
+      function verdictFor(ev) {
+        if (!ev.actual) return null;
+        var a = parseNum(ev.actual);
+        if (a == null) return null;
+        var f = parseNum(ev.forecast);
+        if (f != null) {
+          var tol = Math.max(0.1, Math.abs(f) * 0.05);
+          if (a > f + tol) return "Hasil aktual " + ev.actual + " keluar di atas perkiraan " + ev.forecast + " — skenario pertama di atas yang terwujud saat rilis.";
+          if (a < f - tol) return "Hasil aktual " + ev.actual + " keluar di bawah perkiraan " + ev.forecast + " — skenario ketiga di atas yang terwujud saat rilis.";
+          return "Hasil aktual " + ev.actual + " kurang lebih sesuai perkiraan " + ev.forecast + " — reaksi pasar saat rilis biasanya terbatas.";
+        }
+        var p = parseNum(ev.previous);
+        if (p != null && ev.previous) {
+          if (a > p) return "Hasil aktual " + ev.actual + ", naik dari rilis sebelumnya " + ev.previous + ".";
+          if (a < p) return "Hasil aktual " + ev.actual + ", turun dari rilis sebelumnya " + ev.previous + ".";
+          return "Hasil aktual " + ev.actual + ", sama dengan rilis sebelumnya " + ev.previous + ".";
+        }
+        return null;
+      }
+
+      var TONE_COLOR = { hot: "var(--sunday)", flat: "var(--dim)", cold: "var(--us)" };
+
+      function analysisHtml(ev) {
+        var a = analysisFor(ev);
+        if (!a) return "";
+        var verdict = verdictFor(ev);
+        var items = a.scenarios.map(function (s) {
+          return '<li><span class="dot" style="background:' + TONE_COLOR[s.tone] + '"></span><p><strong>' + esc(s.label) + ": </strong>" + esc(s.text) + "</p></li>";
+        }).join("");
+        return '<div class="analysis"><h4>Analisis dampak ke market</h4>' +
+          '<p class="focus">' + esc(a.focus) + "</p>" +
+          (verdict ? '<p class="verdict">' + esc(verdict) + "</p>" : "") +
+          "<ul>" + items + "</ul>" +
+          '<p class="disclaimer">Pola reaksi yang lazim untuk rilis jenis ini — bukan saran investasi; reaksi aktual bisa berbeda tergantung posisi pasar saat rilis.</p></div>';
+      }
+
+      function heroTitle(ev) {
+        if (ev.type === "GDP_US") return "GDP AS";
+        if (ev.type === "GDP_ID") return "GDP Indonesia";
+        return ev.title;
+      }
+
+      function eventRowHtml(ev, now, withAnalysis) {
+        var at = new Date(ev.releaseAt);
+        var past = at.getTime() <= now;
+        var p = wibParts(at);
+        var monthShort = new Intl.DateTimeFormat("id-ID", { timeZone: WIB, month: "short" }).format(at);
+        var sub = [ev.periodLabel, ev.note].filter(Boolean).join(" · ");
+        var side;
+        if (past) {
+          var mini = "";
+          if (ev.previous) mini += "sblm " + esc(ev.previous);
+          if (ev.previous && ev.forecast) mini += " · ";
+          if (ev.forecast) mini += "fc " + esc(ev.forecast);
+          side = '<div class="ev-actual mono">' + esc(ev.actual != null ? ev.actual : "—") + "</div>" +
+            (mini ? '<div class="ev-mini mono">' + mini + "</div>" : "");
+        } else {
+          side = '<div class="ev-rel mono">' + esc(relText(at.getTime() - now)) + "</div>" +
+            (ev.forecast ? '<div class="ev-mini mono">fc ' + esc(ev.forecast) + (ev.previous ? " · sblm " + esc(ev.previous) : "") + "</div>" : "");
+        }
+        var html = '<li class="evrow"><div class="evrow-flex">' +
+          '<div class="ev-date"><div class="d mono">' + p.day + '</div><div class="m">' + esc(monthShort) + "</div></div>" +
+          '<div class="ev-main"><div class="ev-title-line"><span class="ev-title">' + esc(ev.title) + "</span>" +
+          '<span class="badge mono ' + (ev.country === "US" ? "badge-us" : "badge-id") + '">' + (ev.country === "US" ? "AS" : "ID") + "</span>" +
+          (ev.impact === "high" ? '<span class="badge mono badge-high">DAMPAK TINGGI</span>' : "") +
+          "</div>" +
+          (sub ? '<div class="ev-sub">' + esc(sub) + "</div>" : "") +
+          '<div class="ev-time mono">' + fmtTimeWib(at) + " WIB" +
+          (ev.sourceTz !== WIB ? " · " + fmtTimeSource(at, ev.sourceTz) + " ET" : "") +
+          ' · <a href="' + esc(ev.sourceUrl) + '" target="_blank" rel="noreferrer">' + esc(ev.sourceName) + "</a></div>" +
+          "</div>" +
+          '<div class="ev-side">' + side + "</div>" +
+          "</div>";
+        if (withAnalysis && ev.impact === "high" && analysisFor(ev)) {
+          html += '<div class="day-analysis-indent">' + analysisHtml(ev) + "</div>";
+        }
+        html += "</li>";
+        return html;
+      }
+
+      /* ---------- State ---------- */
+      var state = {
+        now: Date.now(),
+        country: "ALL",
+        typeFilter: "ALL",
+        impactFilter: "ALL",
+        selectedDay: null,
+        monthOffset: 0,
+        showAllPast: false
+      };
+
+      function matchesType(ev, f) {
+        if (f === "ALL") return true;
+        if (f === "GDP") return ev.type === "GDP_US" || ev.type === "GDP_ID";
+        if (f === "LAINNYA") return ev.type === "BI_RATE" || ev.type === "INFLASI";
+        return ev.type === f;
+      }
+      function filteredEvents() {
+        return EVENTS.filter(function (e) {
+          return (state.country === "ALL" || e.country === state.country) &&
+            matchesType(e, state.typeFilter) &&
+            (state.impactFilter === "ALL" || e.impact === state.impactFilter);
+        });
+      }
+      function nextHighEvent() {
+        for (var i = 0; i < EVENTS.length; i++) {
+          if (EVENTS[i].releaseAt > state.now && EVENTS[i].impact === "high") return EVENTS[i];
+        }
+        return null;
+      }
+      function heroEvent() {
+        var nh = nextHighEvent();
+        if (nh) return nh;
+        for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].releaseAt > state.now) return EVENTS[i];
+        return null;
+      }
+      function filtersActive() {
+        return state.typeFilter !== "ALL" || state.impactFilter !== "ALL" || state.country !== "ALL";
+      }
+      function resetFilters() {
+        state.typeFilter = "ALL"; state.impactFilter = "ALL"; state.country = "ALL";
+        render();
+      }
+
+      /* ---------- Rendering ---------- */
+      var $ = function (id) { return document.getElementById(id); };
+
+      function pillHtml(label, active, action, value) {
+        return '<button type="button" class="pill" data-action="' + action + '" data-value="' + value + '" aria-label="' + esc(label) + '" aria-pressed="' + (active ? "true" : "false") + '">' + esc(label) + "</button>";
+      }
+
+      function renderPills() {
+        var types = [["Semua", "ALL"], ["FOMC", "FOMC"], ["CPI", "CPI"], ["PPI", "PPI"], ["NFP", "NFP"], ["GDP", "GDP"], ["PCE", "PCE"], ["Lainnya", "LAINNYA"]];
+        $("typePills").innerHTML = types.map(function (t) { return pillHtml(t[0], state.typeFilter === t[1], "type", t[1]); }).join("");
+        var nh = nextHighEvent();
+        var analysisOpen = nh != null && state.selectedDay != null && state.selectedDay === dayKey(new Date(nh.releaseAt));
+        var impacts = [["Semua dampak", "ALL"], ["Dampak Tinggi", "high"], ["Dampak Sedang", "medium"]];
+        var html = impacts.map(function (t) { return pillHtml(t[0], state.impactFilter === t[1], "impact", t[1]); }).join("");
+        if (nh) {
+          html += '<button type="button" class="pill" data-action="analysis" aria-label="Analisis dampak: ' + esc(nh.title) + '" aria-pressed="' + (analysisOpen ? "true" : "false") + '">Analisis dampak</button>';
+        }
+        $("impactPills").innerHTML = html;
+        var countries = [["Semua negara", "ALL"], ["Amerika Serikat", "US"], ["Indonesia", "ID"]];
+        $("countryPills").innerHTML = countries.map(function (t) { return pillHtml(t[0], state.country === t[1], "country", t[1]); }).join("");
+
+        if (filtersActive()) {
+          var f = filteredEvents();
+          $("filterNote").innerHTML = '<div class="filter-note"><p>Filter yang aktif menyembunyikan sebagian acara — kalender dan daftar saat ini hanya menampilkan ' + f.length + " dari " + EVENTS.length + ' acara.</p><button type="button" class="note-btn" data-action="reset">Tampilkan semua acara</button></div>';
+        } else {
+          $("filterNote").innerHTML = "";
+        }
+      }
+
+      function renderHero() {
+        $("dataStamp").textContent = "Data per " + fmtStamp(LAST_REFRESH) + " WIB";
+        var ev = heroEvent();
+        if (!ev) { $("heroSection").hidden = true; return; }
+        $("heroSection").hidden = false;
+        var title = heroTitle(ev);
+        if (ev.type === "GDP_US" && ev.periodLabel) title += " — " + ev.periodLabel;
+        $("heroTitle").textContent = title;
+        var periodEl = $("heroPeriod");
+        if (ev.type !== "GDP_US" && ev.periodLabel) { periodEl.hidden = false; periodEl.textContent = ev.periodLabel; }
+        else periodEl.hidden = true;
+        $("heroWhen").textContent = fmtDayLong(new Date(ev.releaseAt)) + " · " + fmtTimeWib(new Date(ev.releaseAt)) + " WIB · " + countryName(ev.country);
+        $("heroDesc").textContent = descriptionFor(ev);
+        tickCountdown();
+      }
+
+      function tickCountdown() {
+        var ev = heroEvent();
+        if (!ev) return;
+        var cd = countdownParts(ev.releaseAt - Date.now());
+        $("cdD").textContent = pad(cd.d);
+        $("cdH").textContent = pad(cd.h);
+        $("cdM").textContent = pad(cd.m);
+        $("cdS").textContent = pad(cd.s);
+      }
+
+      function renderCalendar() {
+        var base = wibParts(new Date(state.now));
+        var viewM = base.m + state.monthOffset;
+        var viewY = base.y + Math.floor((viewM - 1) / 12);
+        var viewMNorm = ((viewM - 1) % 12) + 1;
+        var firstDow = new Date(Date.UTC(viewY, viewMNorm - 1, 1)).getUTCDay();
+        var daysInMonth = new Date(Date.UTC(viewY, viewMNorm, 0)).getUTCDate();
+        var monthName = new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(viewY, viewMNorm - 1, 1)));
+        $("calMonth").textContent = monthName.toUpperCase();
+        $("calPrev").disabled = state.monthOffset <= -1;
+        $("calNext").disabled = state.monthOffset >= 6;
+
+        var dowNames = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+        $("calDow").innerHTML = dowNames.map(function (d, i) { return '<div class="' + (i === 0 ? "sun" : "") + '">' + d + "</div>"; }).join("");
+
+        var byDay = {};
+        filteredEvents().forEach(function (e) {
+          var k = dayKey(new Date(e.releaseAt));
+          (byDay[k] = byDay[k] || []).push(e);
+        });
+        var todayKey = dayKey(new Date(state.now));
+        var cells = "";
+        for (var b = 0; b < firstDow; b++) cells += "<div></div>";
+        for (var i = 0; i < daysInMonth; i++) {
+          var dNum = i + 1;
+          var key = viewY + "-" + pad(viewMNorm) + "-" + pad(dNum);
+          var dow = (firstDow + i) % 7;
+          var dayEvs = byDay[key] || [];
+          var isSel = state.selectedDay === key;
+          var isToday = key === todayKey;
+          var dots = dayEvs.slice(0, 3).map(function (e) {
+            var c = e.impact === "high" ? "var(--sunday)" : e.country === "US" ? "var(--us)" : "var(--id)";
+            return '<span style="background:' + c + '"></span>';
+          }).join("");
+          cells += '<button type="button" class="cal-day' + (isSel ? " sel" : "") + (isToday ? " today" : "") + '" data-day="' + key + '" aria-pressed="' + (isSel ? "true" : "false") + '" aria-label="' + dNum + " " + esc(monthName) + (dayEvs.length ? ", " + dayEvs.length + " acara" : "") + '">' +
+            '<span class="num' + (dow === 0 ? " sun" : "") + '">' + dNum + '</span><span class="cal-dots">' + dots + "</span></button>";
+        }
+        $("calGrid").innerHTML = cells;
+
+        var note = $("calSelectedNote");
+        if (state.selectedDay) {
+          note.hidden = false;
+          note.textContent = "Menampilkan acara pada " + fmtDayShort(new Date(state.selectedDay + "T12:00:00+07:00")) + " — ketuk tanggalnya lagi untuk menghapus filter.";
+        } else note.hidden = true;
+      }
+
+      function sectionHtml(title, list, withAnalysis) {
+        if (!list.length) return "";
+        return '<h2 class="section">' + esc(title) + '</h2><ul class="events">' +
+          list.map(function (e) { return eventRowHtml(e, state.now, !!withAnalysis); }).join("") + "</ul>";
+      }
+
+      function renderContent() {
+        var now = state.now;
+        var filtered = filteredEvents();
+        var box = $("content");
+        if (state.selectedDay) {
+          var dayEvents = filtered.filter(function (e) { return dayKey(new Date(e.releaseAt)) === state.selectedDay; });
+          var dayAll = EVENTS.filter(function (e) { return dayKey(new Date(e.releaseAt)) === state.selectedDay; });
+          var hiddenCount = dayAll.length - dayEvents.length;
+          var heading = "Acara " + fmtDayLong(new Date(state.selectedDay + "T12:00:00+07:00"));
+          var html = '<div class="day-detail" id="dayDetail"><h2 class="section">' + esc(heading) + "</h2>";
+          if (dayEvents.length === 0) {
+            if (hiddenCount > 0) {
+              html += '<div style="padding:1rem 0"><p class="empty-note" style="padding:0">' + hiddenCount + ' acara pada tanggal ini tersembunyi oleh filter yang aktif.</p><button type="button" class="note-btn" style="margin-top:0.5rem" data-action="reset">Tampilkan semua acara</button></div>';
+            } else {
+              html += '<p class="empty-note">Tidak ada acara pada tanggal ini.</p>';
+            }
+          } else {
+            html += '<ul class="events">' + dayEvents.map(function (e) { return eventRowHtml(e, now, true); }).join("") + "</ul>";
+            if (hiddenCount > 0) {
+              html += '<p style="margin:0.5rem 0 0;font-size:13px;color:var(--dim)">' + hiddenCount + ' acara lain pada tanggal ini tersembunyi oleh filter yang aktif. <button type="button" class="link-btn" data-action="reset">Tampilkan semua</button></p>';
+            }
+          }
+          html += "</div>";
+          box.innerHTML = html;
+          return;
+        }
+
+        var upcoming = filtered.filter(function (e) { return e.releaseAt > now; });
+        var past = filtered.filter(function (e) { return e.releaseAt <= now; }).slice().reverse();
+        var week = upcoming.filter(function (e) { return e.releaseAt - now <= 7 * DAY; });
+        var month = upcoming.filter(function (e) { var dt = e.releaseAt - now; return dt > 7 * DAY && dt <= 31 * DAY; });
+        var later = upcoming.filter(function (e) { return e.releaseAt - now > 31 * DAY; });
+
+        var out = "";
+        out += sectionHtml("Minggu ini", week);
+        out += sectionHtml("Sebulan ke depan", month);
+        out += sectionHtml("Selanjutnya", later);
+        if (upcoming.length === 0 && filtered.length > 0) out += '<p class="empty-note" style="padding:1.5rem 0">Tidak ada acara mendatang untuk filter ini.</p>';
+        if (filtered.length === 0) out += '<p class="empty-note" style="padding:1.5rem 0">Tidak ada acara untuk filter ini. Coba pilih Semua / Semua dampak.</p>';
+        if (past.length > 0) {
+          var shown = state.showAllPast ? past : past.slice(0, 10);
+          out += '<h2 class="section">Sudah rilis</h2><ul class="events">' + shown.map(function (e) { return eventRowHtml(e, now, false); }).join("") + "</ul>";
+          if (past.length > 10 && !state.showAllPast) {
+            out += '<button type="button" class="more-btn" data-action="more-past">Lihat riwayat lainnya (' + (past.length - 10) + ")</button>";
+          }
+        }
+        box.innerHTML = out;
+      }
+
+      function render() {
+        renderHero();
+        renderPills();
+        renderCalendar();
+        renderContent();
+      }
+
+      function openAnalysis() {
+        var nh = nextHighEvent();
+        if (!nh) return;
+        var base = wibParts(new Date(state.now));
+        var p = wibParts(new Date(nh.releaseAt));
+        var off = (p.y - base.y) * 12 + (p.m - base.m);
+        if (off >= -1 && off <= 6) state.monthOffset = off;
+        state.selectedDay = dayKey(new Date(nh.releaseAt));
+        render();
+        window.setTimeout(function () {
+          var el = $("dayDetail");
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      }
+
+      document.addEventListener("click", function (e) {
+        var dayBtn = e.target.closest ? e.target.closest("[data-day]") : null;
+        if (dayBtn) {
+          var k = dayBtn.getAttribute("data-day");
+          state.selectedDay = state.selectedDay === k ? null : k;
+          render();
+          return;
+        }
+        var btn = e.target.closest ? e.target.closest("[data-action]") : null;
+        if (!btn) return;
+        var action = btn.getAttribute("data-action");
+        var value = btn.getAttribute("data-value");
+        if (action === "type") state.typeFilter = value;
+        else if (action === "impact") state.impactFilter = value;
+        else if (action === "country") state.country = value;
+        else if (action === "reset") { resetFilters(); return; }
+        else if (action === "analysis") { openAnalysis(); return; }
+        else if (action === "more-past") state.showAllPast = true;
+        render();
+      });
+
+      $("calPrev").addEventListener("click", function () { if (state.monthOffset > -1) { state.monthOffset--; renderCalendar(); } });
+      $("calNext").addEventListener("click", function () { if (state.monthOffset < 6) { state.monthOffset++; renderCalendar(); } });
+      $("calToday").addEventListener("click", function () {
+        state.monthOffset = 0;
+        state.selectedDay = dayKey(new Date(state.now));
+        render();
+      });
+
+      render();
+      setInterval(function () { state.now = Date.now(); tickCountdown(); }, 1000);
+      setInterval(function () { state.now = Date.now(); render(); }, 60000);
+    </script>
+  </body>
+</html>
