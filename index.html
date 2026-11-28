@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="data:," />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <title>Game Hub — Main Game Klasik di Browser</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -249,6 +250,75 @@
       }
       .play:hover { filter: brightness(1.12); transform: translateY(-1px); }
 
+      /* ---------- Music ---------- */
+      .btn-music {
+        background: rgba(232, 121, 249, 0.1);
+        color: var(--text);
+        border: 1px solid rgba(232, 121, 249, 0.5);
+        cursor: pointer;
+        font-family: inherit;
+        gap: 9px;
+      }
+      .btn-music:hover { transform: translateY(-2px); background: rgba(232, 121, 249, 0.18); }
+      .btn-music svg { flex: none; }
+      .music-bar {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px;
+        border-radius: 999px;
+        background: rgba(11, 14, 31, 0.88);
+        border: 1px solid var(--panel-border);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      }
+      .music-bar button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 42px;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 0.88rem;
+        color: var(--text);
+        background: var(--panel);
+        transition: background 0.15s ease, filter 0.15s ease;
+      }
+      .music-bar button:hover { background: rgba(255, 255, 255, 0.12); }
+      .music-bar .mb-play {
+        padding: 10px 16px;
+        background: linear-gradient(90deg, #2dd4bf 0%, #a3e635 55%, #facc15 100%);
+        color: #0b0e1f;
+      }
+      .music-bar .mb-play:hover { background: linear-gradient(90deg, #2dd4bf 0%, #a3e635 55%, #facc15 100%); filter: brightness(1.1); }
+      .music-bar .mb-mute { width: 42px; padding: 0; }
+      .music-bar svg { flex: none; display: block; }
+      .music-bar .eq { display: none; align-items: flex-end; gap: 2.5px; height: 14px; padding: 0 2px 0 4px; }
+      .music-bar.playing .eq { display: inline-flex; }
+      .music-bar .eq i {
+        width: 3px;
+        border-radius: 2px;
+        background: var(--cyan);
+        animation: eq-bounce 0.7s ease-in-out infinite alternate;
+      }
+      .music-bar .eq i:nth-child(1) { height: 60%; animation-delay: 0s; }
+      .music-bar .eq i:nth-child(2) { height: 100%; animation-delay: 0.18s; background: var(--magenta); }
+      .music-bar .eq i:nth-child(3) { height: 45%; animation-delay: 0.36s; background: var(--yellow); }
+      @keyframes eq-bounce { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+      @media (max-width: 480px) {
+        .music-bar { right: 12px; bottom: 12px; }
+        .music-bar .mb-play { padding: 10px 13px; font-size: 0.84rem; }
+      }
+
       footer {
         margin-top: 60px;
         border-top: 1px solid var(--panel-border);
@@ -261,6 +331,7 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .card, .cal-card, .btn, .play { transition: none; }
+        .music-bar .eq i { animation: none; }
       }
     </style>
   </head>
@@ -284,6 +355,10 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="#game">Mulai Main</a>
           <a class="btn btn-ghost" href="#game">Lihat Semua Game</a>
+          <button class="btn btn-music" id="music-hero-btn" type="button" aria-pressed="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <span>Putar Musik</span>
+          </button>
         </div>
         <div class="stats">
           <div class="stat">
@@ -317,6 +392,17 @@
       <footer>
         Semua game berjalan langsung di browser — tanpa install, tanpa akun. Skor terbaik tersimpan di perangkatmu.
       </footer>
+    </div>
+
+    <div class="music-bar" id="music-bar">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <button class="mb-play" id="music-toggle" type="button" aria-pressed="false" aria-label="Putar musik latar">
+        <svg id="music-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <span id="music-toggle-label">Putar Musik</span>
+      </button>
+      <button class="mb-mute" id="music-mute" type="button" aria-pressed="false" aria-label="Bisukan musik" title="Bisukan musik">
+        <svg id="music-mute-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
     </div>
 
     <script>
@@ -608,6 +694,186 @@
           '</article>';
       }
       grid.innerHTML = html;
+    </script>
+
+    <script>
+      /* ================= Background music (WebAudio chiptune, original melody) ================= */
+      (function () {
+        var ICON_PLAY = '<path d="M8 5.5v13l11-6.5z"/>';
+        var ICON_PAUSE = '<path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/>';
+        var ICON_SOUND = '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/>';
+        var ICON_MUTED = '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z" fill="currentColor" stroke="none"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/>';
+
+        var bar = document.getElementById("music-bar");
+        var toggleBtn = document.getElementById("music-toggle");
+        var toggleIcon = document.getElementById("music-toggle-icon");
+        var toggleLabel = document.getElementById("music-toggle-label");
+        var muteBtn = document.getElementById("music-mute");
+        var muteIcon = document.getElementById("music-mute-icon");
+        var heroBtn = document.getElementById("music-hero-btn");
+        var heroLabel = heroBtn ? heroBtn.querySelector("span") : null;
+        var heroIcon = heroBtn ? heroBtn.querySelector("svg") : null;
+
+        var actx = null;
+        var master = null;
+        var timer = null;
+        var playing = false;
+        var muted = false;
+        var step = 0;
+        var nextTime = 0;
+
+        var BPM = 132;
+        var STEP_DUR = 60 / BPM / 4; /* 16th notes */
+        var VOLUME = 0.16;
+
+        /* Original cheerful melody in C major (MIDI notes, 0 = rest), 64 16th steps = 4 bars */
+        var LEAD = [
+          72, 0, 76, 0, 79, 0, 76, 0, 81, 0, 79, 0, 76, 0, 72, 0,
+          74, 0, 76, 0, 77, 0, 76, 0, 74, 0, 72, 0, 74, 0, 76, 0,
+          72, 0, 76, 0, 79, 0, 76, 0, 81, 0, 79, 0, 81, 0, 84, 0,
+          79, 0, 76, 0, 74, 0, 72, 0, 74, 0, 76, 0, 72, 0, 0, 0
+        ];
+        /* Chord roots per bar: C, G, Am, F */
+        var BASS_ROOTS = [36, 43, 45, 41];
+        var BASS_PATTERN = [0, 0, 7, 0, 0, 7, 0, 12]; /* per 8th note within a bar */
+
+        function freq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
+
+        function ensureContext() {
+          if (actx) return;
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          actx = new AC();
+          master = actx.createGain();
+          master.gain.value = muted ? 0 : VOLUME;
+          master.connect(actx.destination);
+        }
+
+        function tone(midi, time, dur, type, vol, dest) {
+          var osc = actx.createOscillator();
+          var g = actx.createGain();
+          osc.type = type;
+          osc.frequency.value = freq(midi);
+          g.gain.setValueAtTime(0, time);
+          g.gain.linearRampToValueAtTime(vol, time + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.001, time + dur);
+          osc.connect(g);
+          g.connect(dest || master);
+          osc.start(time);
+          osc.stop(time + dur + 0.05);
+        }
+
+        function kick(time) {
+          var osc = actx.createOscillator();
+          var g = actx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(150, time);
+          osc.frequency.exponentialRampToValueAtTime(48, time + 0.11);
+          g.gain.setValueAtTime(0.5, time);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.13);
+          osc.connect(g);
+          g.connect(master);
+          osc.start(time);
+          osc.stop(time + 0.15);
+        }
+
+        var noiseBuf = null;
+        function hat(time, vol) {
+          if (!noiseBuf) {
+            noiseBuf = actx.createBuffer(1, actx.sampleRate * 0.06, actx.sampleRate);
+            var data = noiseBuf.getChannelData(0);
+            for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+          }
+          var src = actx.createBufferSource();
+          src.buffer = noiseBuf;
+          var filter = actx.createBiquadFilter();
+          filter.type = "highpass";
+          filter.frequency.value = 6500;
+          var g = actx.createGain();
+          g.gain.setValueAtTime(vol, time);
+          g.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+          src.connect(filter);
+          filter.connect(g);
+          g.connect(master);
+          src.start(time);
+          src.stop(time + 0.07);
+        }
+
+        function scheduleStep(s, time) {
+          var lead = LEAD[s];
+          if (lead) tone(lead, time, STEP_DUR * 1.9, "square", 0.16);
+          if (s % 2 === 0) {
+            var barIdx = Math.floor(s / 16);
+            var eighth = (s % 16) / 2;
+            tone(BASS_ROOTS[barIdx] + BASS_PATTERN[eighth] + 12, time, STEP_DUR * 1.7, "triangle", 0.30);
+          }
+          if (s % 4 === 0) kick(time);
+          if (s % 4 === 2) hat(time, 0.10);
+          if (s % 16 === 14) hat(time, 0.05);
+        }
+
+        function scheduler() {
+          while (nextTime < actx.currentTime + 0.14) {
+            scheduleStep(step, nextTime);
+            nextTime += STEP_DUR;
+            step = (step + 1) % LEAD.length;
+          }
+        }
+
+        function updateUI() {
+          toggleIcon.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+          toggleLabel.textContent = playing ? "Jeda" : "Putar Musik";
+          toggleBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+          toggleBtn.setAttribute("aria-label", playing ? "Jeda musik latar" : "Putar musik latar");
+          muteIcon.innerHTML = muted ? ICON_MUTED : ICON_SOUND;
+          muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+          muteBtn.setAttribute("aria-label", muted ? "Nyalakan musik" : "Bisukan musik");
+          muteBtn.title = muted ? "Nyalakan musik" : "Bisukan musik";
+          bar.classList.toggle("playing", playing && !muted);
+          if (heroIcon) heroIcon.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+          if (heroLabel) heroLabel.textContent = playing ? "Jeda Musik" : "Putar Musik";
+          if (heroBtn) heroBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+        }
+
+        function startMusic() {
+          ensureContext();
+          if (!actx) return;
+          if (actx.state === "suspended") actx.resume();
+          if (muted) { muted = false; }
+          if (master) master.gain.setTargetAtTime(VOLUME, actx.currentTime, 0.03);
+          step = 0;
+          nextTime = actx.currentTime + 0.06;
+          if (timer) clearInterval(timer);
+          timer = setInterval(scheduler, 27);
+          scheduler();
+          playing = true;
+          updateUI();
+        }
+
+        function pauseMusic() {
+          playing = false;
+          if (timer) { clearInterval(timer); timer = null; }
+          if (actx && actx.state === "running") actx.suspend();
+          updateUI();
+        }
+
+        function toggleMusic() {
+          if (playing) pauseMusic(); else startMusic();
+        }
+
+        function toggleMute() {
+          muted = !muted;
+          if (actx && master) {
+            master.gain.setTargetAtTime(muted ? 0 : VOLUME, actx.currentTime, 0.02);
+          }
+          updateUI();
+        }
+
+        toggleBtn.addEventListener("click", toggleMusic);
+        muteBtn.addEventListener("click", toggleMute);
+        if (heroBtn) heroBtn.addEventListener("click", toggleMusic);
+        updateUI();
+      })();
     </script>
   </body>
 </html>
